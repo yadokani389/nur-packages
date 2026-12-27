@@ -10,16 +10,16 @@
   vulkan-headers,
   vulkan-loader,
 }:
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "speech-cpp";
-  version = "0.11.2";
+  version = "0.20.1";
 
   src = fetchFromGitHub {
     owner = "nyosegawa";
     repo = "speech.cpp";
-    rev = "cc16a71e46ee3324ca07f9df4d90ce43622ae598";
+    tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-9U/sHJL6Pk+8m/d8uGWoNeD0rCcXJCxW0mqbMWFvJrc=";
+    hash = "sha256-xDGlmBvD7kU3Dw/2repAevgfufpGIwUv/hSoSIIuHbo=";
   };
 
   nativeBuildInputs = [
@@ -54,4 +54,4 @@ stdenv.mkDerivation {
     mainProgram = "speech";
     platforms = lib.platforms.linux;
   };
-}
+})
